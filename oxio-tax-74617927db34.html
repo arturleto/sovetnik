@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OXIO: налоги в Индонезии</title>
+<meta name="claude:search" content="Налоги PT PMA в Индонезии для OXIO NOVA TRADE в 2026 году: почему нет ставки 0,5% (PP 20/2026), налог на прибыль 22% и скидка 11% по ст. 31E, сравнение агентской схемы и перепродажи на 30 контейнерах, калькулятор, НДС, дивиденды, взаимозависимость с РОСКОН.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: деловой, простой, для партнёра без налогового образования
+   IDEA: одна мысль на блок: ответ, что поменялось, как считается, наши цифры, калькулятор, что ещё, что спросить у Лины
+   PICTURE: две колонки «агент / перепродажа» с полосами выручки и налога
+   COLOUR and TYPE: ink #10151c, оранжевый #ff5a1f (как у других страниц OXIO), зелёный для агента; Inter Tight + Inter
+   LAYOUT: одна колонка до 820px */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0b0f15);--card:light-dark(#fff,#131a23);--ink:light-dark(#10151c,#eef1f5);--mut:light-dark(#5b6470,#98a2ae);--line:light-dark(#e3e6ea,#222b36);--acc:#ff5a1f;--ag:#18a058;--soft:light-dark(#f7f8fa,#18212c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,14px) 60px}
+h1{font:800 clamp(30px,5.4vw,46px)/1.05 "Inter Tight",sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 22px;font-size:15px}
+h2{font:800 22px/1.2 "Inter Tight",sans-serif;margin:0 0 10px}
+h3{font:700 17px/1.3 "Inter Tight",sans-serif;margin:14px 0 6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px clamp(14px,3vw,26px);margin-bottom:14px}
+.hero{background:#10151c;color:#eef1f5;border:0}
+.hero h2{color:#fff}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.big div{background:#18212c;border-radius:12px;padding:14px}
+.big b{display:block;font:800 clamp(24px,4.6vw,34px)/1.1 "Inter Tight",sans-serif;color:#fff}
+.big span{font-size:13px;color:#aab3bf}
+.big .o b{color:var(--acc)}
+ul,ol{margin:6px 0 0;padding-left:22px}
+li{margin:5px 0}
+.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:rgba(255,90,31,.15);color:var(--acc)}
+.tag.g{background:rgba(24,160,88,.15);color:var(--ag)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl{display:grid;gap:0;margin-top:6px}
+.tl div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tl div:first-child{border-top:0}
+.tl b{font-family:"Inter Tight",sans-serif}
+.tl .now b{color:var(--acc)}
+/* шкала выручки */
+.scale{position:relative;height:46px;border-radius:10px;overflow:hidden;background:rgba(255,90,31,.85);margin:14px 0 6px}
+.scale i{position:absolute;left:0;top:0;bottom:0;width:17.2%;background:var(--ag)}
+.scale em{position:absolute;top:50%;transform:translateY(-50%);font:700 13px Inter,sans-serif;color:#fff;font-style:normal;white-space:nowrap}
+.legend{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}
+/* сравнение */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.col{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}
+.col h3{margin:0 0 2px}
+.col.ag h3{color:var(--ag)}.col.rs h3{color:var(--acc)}
+.row{margin:10px 0 0}
+.row .l{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.row .l b{font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar span{display:block;height:100%;border-radius:99px;transition:width .35s}
+.ag .bar span{background:var(--ag)}.rs .bar span{background:var(--acc)}
+.net{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
+.net b{display:block;font:800 26px/1.1 "Inter Tight",sans-serif}
+.diff{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(24,160,88,.12);font-weight:600}
+/* калькулятор */
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.ctl label{display:block;font-size:14px;color:var(--mut)}
+.ctl output{float:right;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+input[type=number]{width:100%;font:600 16px Inter,sans-serif;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);min-height:44px}
+.flags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.copy{display:block;width:100%;margin-top:12px;font:700 16px "Inter Tight",sans-serif;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:13px;cursor:pointer;min-height:48px}
+pre{white-space:pre-wrap;word-break:break-word;font:15px/1.55 Inter,system-ui,sans-serif;margin:0;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px}
+a{color:var(--acc)}
+@media (max-width:620px){.big{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}.ctl{grid-template-columns:1fr}.tl div{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>OXIO: налоги в Индонезии</h1>
+<p class="sub">Разбор для Алексея после созвона 28.12.2026. Ставки на 2026 год, расчёт на наших контейнерах, калькулятор. Курс 18 400 рупий за 1 $ (конец декабря 2026).</p>
+
+<section class="hero">
+<h2>Коротко</h2>
+<ul>
+<li>Ставки <b>0,5% с оборота</b> у OXIO нет. Её убрали для новых PT.</li>
+<li>Платим <b>налог на прибыль 22%</b>. Пока выручка небольшая, часть прибыли идёт по <b>11%</b>.</li>
+<li>Заработок тот же, а налог зависит от того, сколько денег записано в <b>выручку</b>. Поэтому агент платит меньше перепродавца.</li>
+</ul>
+<div class="big">
+<div><b>0,5%</b><span>нет для OXIO</span></div>
+<div><b>11%</b><span>агент на 30 контейнерах</span></div>
+<div class="o"><b>≈20%</b><span>перепродажа на 30 контейнерах</span></div>
+</div>
+</section>
+
+<section>
+<h2>1. Что поменялось с 0,5%</h2>
+<div class="tl">
+<div><b>2018-2022</b><span>Малый бизнес с выручкой до 4,8 млрд рупий в год мог платить 0,5% с оборота вместо налога с прибыли. PT могла так платить 3 года.</span></div>
+<div><b>22.04.2026</b><span>Вышло постановление PP 20/2026. Ставку 0,5% оставили только физлицам и PT Perorangan (PT из одного человека). Обычные PT, зарегистрированные с этой даты, её не получают.</span></div>
+<div class="now"><b>17.11.2026</b><span>Зарегистрирована OXIO. Значит, 0,5% для нас нет, сразу общий режим: налог с прибыли. Ты на созвоне сказал верно: «это уже отменили».</span></div>
+</div>
+</section>
+
+<section>
+<h2>2. Как считается налог с прибыли</h2>
+<ul>
+<li>Обычная ставка <b>22%</b> с прибыли (выручка минус расходы).</li>
+<li>Скидка для небольших компаний (ст. 31E закона о налоге на прибыль): ставка <b>11%</b>. Но только на часть прибыли, и только пока выручка за год <b>не больше 50 млрд рупий</b> (около 2,7 млн $).</li>
+<li>Какая часть идёт по 11%: та доля прибыли, которая приходится на первые <b>4,8 млрд рупий</b> выручки (около 260 000 $). Остальное по 22%.</li>
+</ul>
+<h3>Пример на 30 контейнерах при перепродаже</h3>
+<div class="scale" role="img" aria-label="Выручка 27,9 млрд рупий: первые 4,8 млрд по 11%, остальное по 22%"><i></i><em style="left:10px">11%</em><em style="right:10px">22% на остальную часть</em></div>
+<div class="legend"><span>первые 4,8 млрд (17%)</span><span>выручка 27,9 млрд рупий</span></div>
+<p class="mut">17% прибыли по 11% и 83% прибыли по 22% дают в среднем около 20,1%. У агента вся выручка меньше 4,8 млрд, поэтому вся прибыль идёт по 11%.</p>
+</section>
+
+<section>
+<h2>3. Наш пример: 30 контейнеров</h2>
+<p class="mut">Как на созвоне: контейнер 50 000 $, OXIO зарабатывает 500 $ на каждом. Без расходов компании.</p>
+<div class="cmp" id="cmp30"></div>
+<div class="diff" id="diff30"></div>
+<table>
+<thead><tr><th></th><th class="n">Агент</th><th class="n">Перепродажа</th></tr></thead>
+<tbody id="t30"></tbody>
+</table>
+</section>
+
+<section>
+<h2>4. Если контейнеров больше</h2>
+<p class="mut">Те же 50 000 $ и 500 $ на контейнере. Чем больше оборот, тем дороже перепродажа: с 54 контейнеров в год выручка перепродавца переходит 50 млрд рупий, скидка пропадает, ставка 22%.</p>
+<table>
+<thead><tr><th class="n">Контейнеров в год</th><th class="n">Прибыль</th><th class="n">Налог агента</th><th class="n">Налог перепродавца</th><th class="n">Разница</th></tr></thead>
+<tbody id="tScale"></tbody>
+</table>
+</section>
+
+<section>
+<h2>5. Наши контракты с PVO</h2>
+<p>Две сделки РОСКОН с PVO идут через OXIO по агентскому договору № 23/12/2026. OXIO получает 1%.</p>
+<table>
+<thead><tr><th>Контракт</th><th class="n">Сумма</th><th class="n">1% OXIO</th></tr></thead>
+<tbody>
+<tr><td>SC 26001733 SX, NCHOX 355E, 68,58 т × 2 740 $</td><td class="n">187 909,20 $</td><td class="n">1 879,09 $</td></tr>
+<tr><td>SC 26001725 SX, RBD Coconut Oil, 43,52 т × 2 030 $</td><td class="n">88 345,60 $</td><td class="n">883,46 $</td></tr>
+<tr><td><b>Итого</b></td><td class="n"><b>276 254,80 $</b></td><td class="n"><b>2 762,55 $</b></td></tr>
+</tbody>
+</table>
+<div class="cmp" id="cmpPVO"></div>
+<p class="mut">На одной паре сделок разница около 20 $: выручка перепродавца едва вышла за 4,8 млрд рупий. Порог считается за весь год, поэтому разница растёт с каждой следующей сделкой.</p>
+<h3>Чтобы агентская схема работала</h3>
+<ul>
+<li>Деньги РОСКОН для PVO в книгах OXIO должны быть <b>транзитом</b>, а не выручкой. Выручка только 1%.</li>
+<li>На каждую оплату нужна полная папка: агентский договор, заявка РОСКОН по приложению №1, платёжка поставщику, отчёт агента.</li>
+<li>Без этих бумаг налоговая может посчитать весь входящий поток выручкой OXIO.</li>
+</ul>
+</section>
+
+<section>
+<h2>6. Калькулятор</h2>
+<div class="ctl">
+<label>Контейнеров в год <output id="oN">30</output><input type="range" id="n" min="1" max="150" value="30"></label>
+<label>Цена контейнера, $ <output id="oP">50 000</output><input type="range" id="p" min="10000" max="200000" step="1000" value="50000"></label>
+<label>Заработок OXIO на контейнере, $ <output id="oM">500</output><input type="range" id="m" min="50" max="5000" step="50" value="500"></label>
+<label>Расходы компании за год, $ <output id="oE">0</output><input type="range" id="e" min="0" max="50000" step="500" value="0"></label>
+<label>Курс, рупий за 1 $<input type="number" id="r" value="18400" min="10000" max="30000" step="100"></label>
+</div>
+<div class="cmp" id="cmpCalc"></div>
+<div class="diff" id="diffCalc"></div>
+<div class="flags" id="flags"></div>
+</section>
+
+<section>
+<h2>7. Что ещё учесть</h2>
+<h3>НДС (PPN) <span class="tag">спросить Лину</span></h3>
+<ul>
+<li>Вставать на НДС (статус PKP) обязаны при выручке больше 4,8 млрд рупий в год от продаж <b>внутри Индонезии</b>.</li>
+<li>Агент: выручка маленькая, обязанности нет.</li>
+<li>Перепродажа товара, который едет из Малайзии в Россию и в Индонезию не заходит: индонезийского НДС нет. Скорее всего, такие продажи не идут и в порог 4,8 млрд. Это вывод из правил, прямого разъяснения не нашёл.</li>
+<li>Если товар ввозить в Индонезию: пошлина, НДС на ввоз 11% и аванс налога 2,5%. Схема сильно дорожает.</li>
+</ul>
+<h3>Дивиденды</h3>
+<ul>
+<li>Налог 22% или 11% платит сама OXIO. Когда остаток прибыли делят между учредителями, удерживают ещё налог.</li>
+<li>Учредителю из России: 20%, по договору России и Индонезии об избежании двойного налога, вероятно, 15%. Для 15% нужна справка о налоговом резидентстве России.</li>
+</ul>
+<h3>OXIO и РОСКОН связаны <span class="tag">важно</span></h3>
+<ul>
+<li>У тебя 44,4% OXIO, и РОСКОН тоже твоя компания. Для налоговой Индонезии это взаимозависимые компании.</li>
+<li>Значит, цена услуг OXIO для РОСКОН (1% или 500 $ с контейнера) должна быть рыночной, и это надо уметь показать.</li>
+<li>При большом обороте с такими сделками нужна отдельная документация по ценам (transfer pricing). Пороги проверить у Лины.</li>
+</ul>
+</section>
+
+<section>
+<h2>8. Вывод</h2>
+<ul>
+<li>При тех же деньгах <b>агентская схема дешевле</b>: на 30 контейнерах налог 1 650 $ против 3 016 $.</li>
+<li>В ней меньше отчётности, НДС не нужен, банк не видит миллионы выручки.</li>
+<li>Под неё уже есть главный код OXIO <b>46100</b> (брокер и посредник) и агентский договор с РОСКОН.</li>
+<li>Перепродажа нужна, только если покупатель или банк требует, чтобы продавцом была OXIO.</li>
+</ul>
+</section>
+
+<section>
+<h2>Вопросы бухгалтеру Лине</h2>
+<pre id="q">1. OXIO (PT PMA, зарегистрирована 17.11.2026) точно не может платить PPh final 0,5% по PP 20/2026? Значит, налог по ст. 17 (22%) со скидкой ст. 31E?
+2. Как вести агентские платежи (РОСКОН → OXIO → PVO), чтобы налоговая считала выручкой только комиссию 1%, а не весь поток? Какие бумаги хранить на каждую оплату?
+3. Если OXIO будет покупать у PVO (Малайзия) и продавать РОСКОН (Россия), а товар в Индонезию не заходит: есть ли НДС и идут ли эти продажи в порог PKP 4,8 млрд?
+4. OXIO и РОСКОН связаны через одного учредителя (44,4% OXIO). С какого оборота нужна документация по трансфертным ценам и какая комиссия будет считаться рыночной?
+5. Дивиденды учредителю-резиденту России: 20% или 15% по договору? Что нужно для 15%?</pre>
+<button class="copy" id="cp">Скопировать вопросы</button>
+</section>
+
+<p class="mut">Разбор по открытым источникам, а не заключение налогового консультанта. Перед решением цифры подтвердить у Лины.</p>
+<p class="mut">Источники:
+<a href="https://pajak.go.id/en/node/119971">DJP о PP 20/2026</a> ·
+<a href="https://www.pajak.go.id/sites/default/files/2026-06/Peraturan%20Pemerintah%20nomor%2020%20Tahun%202026.pdf">текст PP 20/2026</a> ·
+<a href="https://pajak.go.id/sites/default/files/2026-10/FAQ%20PP%20NOMOR%2020%20TAHUN%202026%20Penyesuaian%20Pengaturan%20di%20Bidang%20Pajak%20Penghasilan.pdf">FAQ DJP</a> ·
+<a href="https://www.cnbcindonesia.com/news/20260603073304-4-739587/pt-cv-firma-masih-bisa-pakai-pph-final-05-ini-syaratnya">CNBC</a> ·
+<a href="https://news.ddtc.co.id/berita/nasional/1820052/bukan-pph-final-umkm-pt-dan-cv-masih-bisa-pakai-tarif-pph-11">DDTC о ставке 11%</a> ·
+<a href="https://news.ddtc.co.id/berita/nasional/1811421/omzet-lampaui-rp48-m-tapi-dari-hasil-penyerahan-non-bkp-wajib-pkp">DDTC о PKP</a> ·
+<a href="https://taxsummaries.pwc.com/Indonesia/Corporate/Withholding-taxes">PwC: налог у источника</a> ·
+<a href="https://pajak.go.id/en/node/104206">PMK 172/2023</a> ·
+<a href="https://databoks.katadata.co.id/en/market/statistics/32ec67c22c32882/rupiah-exchange-rate-weakens-to-idr-18434-per-us-dollar-thursday-24-december-2026">курс 24.12.2026</a></p>
+</div>
+
+<script>
+const LOW=4.8e9, HIGH=50e9;
+const usd=v=>Math.round(v).toLocaleString('ru-RU')+' $';
+const usd2=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';
+const pct=v=>(v*100).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%';
+const bn=v=>(v/1e9).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млрд';
+// ставка по ст. 31E: доля прибыли от первых 4,8 млрд выручки по 11%, остальное 22%; выше 50 млрд скидки нет
+function eff(revIDR){ if(revIDR>HIGH) return .22; const s=Math.min(1,LOW/revIDR); return .22-.11*s; }
+function calc(revUSD,profit,rate){ const ri=revUSD*rate, r=eff(ri), t=Math.max(0,profit)*r; return {rev:revUSD,ri,r,t,net:profit-t,profit}; }
+function both(n,p,m,e,rate){ const profit=n*m-e; return {ag:calc(n*m,profit,rate), rs:calc(n*(p+m),profit,rate)}; }
+function colHTML(cls,title,sub,x,maxRev,maxTax,fmt){
+  return `<div class="col ${cls}"><h3>${title}</h3><div class="mut">${sub}</div>
+  <div class="row"><div class="l"><span>Выручка OXIO</span><b>${fmt(x.rev)}</b></div><div class="bar"><span style="width:${Math.max(1,x.rev/maxRev*100)}%"></span></div></div>
+  <div class="row"><div class="l"><span>Прибыль</span><b>${fmt(x.profit)}</b></div></div>
+  <div class="row"><div class="l"><span>Ставка</span><b>${pct(x.r)}</b></div></div>
+  <div class="row"><div class="l"><span>Налог</span><b>${fmt(x.t)}</b></div><div class="bar"><span style="width:${maxTax?Math.max(1,x.t/maxTax*100):0}%"></span></div></div>
+  <div class="net">Остаётся у OXIO<b>${fmt(x.net)}</b></div></div>`;
+}
+function render(id,diffId,b,fmt){
+  const mr=Math.max(b.ag.rev,b.rs.rev), mt=Math.max(b.ag.t,b.rs.t);
+  document.getElementById(id).innerHTML=colHTML('ag','Агент','OXIO берёт комиссию',b.ag,mr,mt,fmt)+colHTML('rs','Перепродажа','OXIO покупает и продаёт',b.rs,mr,mt,fmt);
+  if(diffId){ const d=b.rs.t-b.ag.t; document.getElementById(diffId).textContent = d>0.5 ? `Агент экономит ${fmt(d)} налога при тех же деньгах.` : 'Налог одинаковый.'; }
+}
+const RATE0=18400;
+// 30 контейнеров
+const b30=both(30,50000,500,0,RATE0);
+render('cmp30','diff30',b30,usd);
+document.getElementById('t30').innerHTML=[
+ ['Выручка в рупиях',bn(b30.ag.ri),bn(b30.rs.ri)],
+ ['Доля по 11%',pct(Math.min(1,LOW/b30.ag.ri)),pct(Math.min(1,LOW/b30.rs.ri))],
+ ['Налог',usd(b30.ag.t),usd(b30.rs.t)],
+ ['Остаётся',usd(b30.ag.net),usd(b30.rs.net)]
+].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+// шкала
+document.getElementById('tScale').innerHTML=[5,10,30,50,54,60,100].map(n=>{const b=both(n,50000,500,0,RATE0);return `<tr><td class="n">${n}</td><td class="n">${usd(n*500)}</td><td class="n">${usd(b.ag.t)}</td><td class="n">${usd(b.rs.t)}</td><td class="n">${usd(b.rs.t-b.ag.t)}</td></tr>`}).join('');
+// PVO
+const pvo=276254.80, fee=2762.55;
+render('cmpPVO',null,{ag:calc(fee,fee,RATE0),rs:calc(pvo+fee,fee,RATE0)},usd2);
+// калькулятор
+const $=id=>document.getElementById(id);
+function upd(){
+  const n=+$('n').value,p=+$('p').value,m=+$('m').value,e=+$('e').value,r=+$('r').value||RATE0;
+  $('oN').textContent=n; $('oP').textContent=p.toLocaleString('ru-RU'); $('oM').textContent=m.toLocaleString('ru-RU'); $('oE').textContent=e.toLocaleString('ru-RU');
+  const b=both(n,p,m,e,r); render('cmpCalc','diffCalc',b,usd);
+  const f=[];
+  if(b.rs.ri>LOW) f.push(['Перепродажа: выручка больше 4,8 млрд, часть прибыли по 22%','']);
+  if(b.rs.ri>HIGH) f.push(['Перепродажа: выручка больше 50 млрд, скидки нет, вся прибыль по 22%','']);
+  if(b.ag.ri>LOW) f.push(['Агент: выручка больше 4,8 млрд, нужен статус плательщика НДС','']);
+  else f.push(['Агент: вся прибыль по 11%, НДС не нужен','g']);
+  if(n*m-e<=0) f.push(['Расходы больше заработка: налога с прибыли нет','g']);
+  $('flags').innerHTML=f.map(x=>`<span class="tag ${x[1]}">${x[0]}</span>`).join('');
+}
+['n','p','m','e','r'].forEach(id=>$(id).addEventListener('input',upd)); upd();
+$('cp').addEventListener('click',()=>{navigator.clipboard.writeText($('q').textContent).then(()=>{$('cp').textContent='Скопировано';setTimeout(()=>$('cp').textContent='Скопировать вопросы',1500)})});
+</script>
+</body>
+</html>
